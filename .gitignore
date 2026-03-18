@@ -1,0 +1,11 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+logs/
+ollama/Modelfile

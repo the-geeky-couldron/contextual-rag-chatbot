@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Contextual RAG Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for file upload / ingest control and settings -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-robot"></i> RAG Bot</h2>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="card">
+                    <h3><i class="fa-solid fa-file-arrow-up"></i> Ingest Document</h3>
+                    <p class="text-sm text-muted">Provide an absolute path to ingest more content into the vector store.</p>
+                    <div class="input-group">
+                        <input type="text" id="ingest-path" placeholder="/path/to/directory-or-file">
+                        <button id="btn-ingest" class="btn btn-primary" title="Ingest" aria-label="Ingest"><i class="fa-solid fa-upload"></i></button>
+                    </div>
+                    <div id="ingest-status" class="status-msg"></div>
+                </div>
+
+                <div class="card bg-stats mt-1">
+                    <h3><i class="fa-solid fa-chart-line"></i> Session Info</h3>
+                    <div class="stat-row">
+                        <span>Messages</span>
+                        <span id="stat-messages">0</span>
+                    </div>
+                    <button id="btn-clear-chat" class="btn btn-secondary w-full mt-1"><i class="fa-solid fa-eraser"></i> Clear Chat</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h2>Chat Session</h2>
+                    <span class="status-badge"><span class="dot pulse"></span> Online</span>
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome message -->
+                <div class="message assistant">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="message-content">
+                        <p>Hello! I am your Contextual RAG assistant. Ask me anything about the local documents you've ingested.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <form id="chat-form">
+                    <div class="input-wrapper">
+                        <textarea id="chat-input" placeholder="Type a message..." rows="1" autocomplete="off"></textarea>
+                        <button type="submit" id="btn-send" class="btn btn-primary btn-icon" disabled aria-label="Send">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="text-xs text-muted footer-text">AI can make mistakes. Consider verifying important information.</div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar for Citations -->
+        <aside id="citations-panel" class="citations-panel hidden">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-quote-right"></i> Sources</h2>
+                <button id="btn-close-citations" class="btn-icon-only" aria-label="Close Sources"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="citations-content" id="citations-content">
+                <!-- Citations populate here -->
+                <p class="text-muted text-sm text-center mt-2 placeholder-text" id="citations-placeholder">No relevant sources found for this response.</p>
+                <div id="citations-list"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
